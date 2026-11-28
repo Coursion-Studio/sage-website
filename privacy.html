@@ -32,8 +32,8 @@
       <div class="page-title">
         <p class="eyebrow">Legal · Privacy</p>
         <h1>Privacy Policy</h1>
-        <span class="updated">Last updated 17 October 2026</span>
-        <p class="lede">Sage is a wellness app for iPhone and iPad made by Coursion Studio (Noxx Mobile). This page lists what Sage collects, why, where it is kept, who helps us process it, and how to have it deleted. There is no advertising in Sage, no analytics SDK, and we never sell your data.</p>
+        <span class="updated">Last updated 28 November 2026</span>
+        <p class="lede">Sage is a wellness app for iPhone and iPad made by Coursion Studio (Noxx Mobile). This page lists what Sage collects, why, where it is kept, who helps us process it, and how to have it deleted. There is no advertising in Sage, no advertising or product-analytics SDK, and we never sell your data. Sage does use Sentry for crash and diagnostic reports, described below.</p>
       </div>
     </div>
   </header>
@@ -47,6 +47,7 @@
           <li><a href="#logs">What you log</a></li>
           <li><a href="#health">Apple Health</a></li>
           <li><a href="#ai">The AI coach</a></li>
+          <li><a href="#diagnostics">Crash data</a></li>
           <li><a href="#purchases">Purchases</a></li>
           <li><a href="#device">On your device</a></li>
           <li><a href="#processors">Who processes data</a></li>
@@ -83,6 +84,7 @@
               <tr><td>AI profile</td><td>Answers from “Personalise Sage”: cooking setup, meal timing, cuisines, foods you avoid, exercise, health flags such as reflux or IBS, cycle tracking, pregnancy or breastfeeding if you choose to share it, and your coaching style.</td></tr>
               <tr><td>Coach chat</td><td>Your conversation with the AI coach and its daily plan.</td></tr>
               <tr><td>Progress</td><td>XP, level, rank, streaks, your chosen program and your AI consent choice.</td></tr>
+              <tr><td>Move and challenges</td><td>The challenges you create or start (daily targets, multi-day programs, custom and AI-built challenges), your logged reps, minutes and other progress, and your challenge streaks. They are stored in your account in Firebase.</td></tr>
             </table>
           </div>
           <p>Security rules on the database allow each account to read and write only its own records.</p>
@@ -97,13 +99,13 @@
 
         <section id="ai">
           <h2>The AI coach</h2>
-          <p>The AI tools are part of Sage Pro, and Sage asks for your consent before the first request. Requests go from the app to our own backend, which runs on Google Cloud Run in the EU (Belgium, <code>europe-west1</code>) and is reached with your sign-in token. The backend sends the request to an AI model provider, <strong>OpenAI</strong> or <strong>Google Gemini</strong>, and returns the answer. The app never talks to those providers directly.</p>
+          <p>Sage asks for your consent before the first AI request. Free accounts get a small daily allowance of AI requests; Sage Pro removes the limit. Requests go from the app to our own backend, which runs on Google Cloud Run in the EU (Belgium, <code>europe-west1</code>) and is reached with your sign-in token. The backend sends the request to an AI model provider, <strong>OpenAI</strong> or <strong>Google Gemini</strong>, and returns the answer. The app never talks to those providers directly.</p>
           <p>Depending on the tool, a request can include:</p>
           <ul>
             <li><strong>Photos</strong>: a meal for Snap and log or “Should I eat this?”, a menu (with the restaurant name) for Eating out.</li>
             <li><strong>Lab reports</strong> you upload, as an image or PDF, so the markers can be read out. Only the values you confirm are saved to your account; the file itself is not stored in Sage.</li>
             <li><strong>Text</strong>: your question, the food or recipe you ask about, product data from a barcode, and your chat history with the coach.</li>
-            <li><strong>Context</strong>: your profile (age, gender, height, weight, goals, diet, allergies, health conditions, activity, medications), your supplement list and your AI profile, so the answer fits you.</li>
+            <li><strong>Context</strong>: your profile (age, gender, height, weight, goals, diet, allergies, health conditions such as gas and bloating, IBS or reflux, activity, medications), your supplement list, your AI profile and today’s context, so the answer fits you. Health conditions and allergies are sent to OpenAI or Google Gemini only when you use an AI tool.</li>
             <li><strong>Scores</strong>, for the daily insight on the Body tab: Recovery, Sleep, Strain, Energy, Bio Age, your HRV and resting heart rate baselines, sleep and supplement adherence. This runs only if you have already given AI consent.</li>
           </ul>
           <h3>AI providers and retention</h3>
@@ -111,6 +113,11 @@
           <p><strong>OpenAI</strong> does not use data sent through its API to train its models. It keeps API requests and responses for up to 30 days to detect abuse, then deletes them unless the law requires otherwise.</p>
           <p><strong>Google Gemini</strong> is used through Google’s paid Gemini API. Under Google’s terms for paid use, Google does not use prompts or responses to improve its products and logs them for a limited time only to detect misuse. Neither provider receives your name, email or Sage account identifier from us.</p>
           <p>AI answers are for general wellness and are not medical advice.</p>
+        </section>
+
+        <section id="diagnostics">
+          <h2>Crash and diagnostic data</h2>
+          <p>Sage uses <strong>Sentry</strong> to receive crash reports and diagnostics so we can find and fix bugs. A report can include the error and stack trace, your device model, iOS version, the Sage app version and what the app was doing when it failed. It does not include your health data, photos or the content of your AI requests. Sentry processes this data on our behalf under its own terms and privacy policy.</p>
         </section>
 
         <section id="purchases">
@@ -124,7 +131,8 @@
             <li><strong>Notifications</strong> for supplement reminders, fasting and eating windows, streaks and summaries are scheduled locally. Sage does not use push tokens or a push server.</li>
             <li><strong>Widgets and the Live Activity</strong> get today’s scores, fast, supplements, water, steps and targets through an App Group on your device.</li>
             <li><strong>Barcode lookups</strong> send only the barcode number to Open Food Facts to get the product details.</li>
-            <li><strong>Camera and photos</strong> are used only when you take or pick a meal, menu or lab report photo.</li>
+            <li><strong>Camera and photos</strong> are used when you take or pick a meal, menu or lab report photo, and for the rep counters in Move. The floor push-up counter uses the front TrueDepth camera to measure how far your face is from the screen, and the camera counter uses body pose detection to count reps. Both process camera frames on your device; frames are never stored or uploaded.</li>
+            <li><strong>Voice coach and workout sounds</strong> are pre-recorded audio files bundled inside the app. Playing them sends no data about you to ElevenLabs or anyone else.</li>
             <li>Preferences and daily AI usage counters are kept in the app’s local storage.</li>
           </ul>
         </section>
@@ -140,6 +148,7 @@
               <tr><td>RevenueCat</td><td>Subscription status.</td></tr>
               <tr><td>Apple</td><td>App Store purchases, Sign in with Apple, Apple Health.</td></tr>
               <tr><td>Google</td><td>Google Sign-In, if you choose it.</td></tr>
+              <tr><td>Sentry</td><td>Crash reports and diagnostics.</td></tr>
               <tr><td>Open Food Facts</td><td>Product details for a scanned barcode.</td></tr>
             </table>
           </div>
@@ -152,7 +161,7 @@
             <li>Show ads, or share data with advertisers or data brokers.</li>
             <li>Sell your data.</li>
             <li>Use Apple Health data for anything other than your own features.</li>
-            <li>Include analytics or tracking SDKs, or track you across other apps and websites.</li>
+            <li>Include advertising or product-analytics SDKs, or track you across other apps and websites.</li>
             <li>Record audio.</li>
           </ul>
         </section>
